@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vertical Blinds | Curtain & Blind Zone</title>
+<style>body{font-family:Arial;background:#00CED1;color:#1C1C1C;text-align:center;margin:0;}
+header{background:linear-gradient(90deg,#00CED1,#39FF14);display:flex;align-items:center;justify-content:space-between;padding:10px 30px;}
+.logo{height:70px;}
+.product-img{width:60%;border-radius:10px;margin:20px auto;display:block;}
+.color-buttons{display:flex;justify-content:center;gap:10px;}
+.color-btn{width:40px;height:40px;border-radius:50%;background:#39FF14;border:2px solid #1C1C1C;cursor:pointer;}
+button{background:#39FF14;border:none;padding:10px 20px;margin:10px;border-radius:5px;font-weight:bold;cursor:pointer;}
+button:hover{background:#1C1C1C;color:#39FF14;}
+input{padding:8px;margin:5px;border-radius:5px;border:1px solid #1C1C1C;}
+</style></head>
+<body><header><div style="display:flex;align-items:center;"><img src="../../../logo.png" class="logo"><span>Affordable Lifestyle for Everyday People</span></div></header>
+<h1>Vertical Blinds</h1><p>Durable and practical blinds — perfect for offices and homes.</p>
+<img id="product-img" src="images/vertical1.jpg" class="product-img">
+<div class="color-buttons"><button class="color-btn" data-color="1">1</button><button class="color-btn" data-color="2">2</button><button class="color-btn" data-color="3">3</button><button class="color-btn" data-color="4">4</button><button class="color-btn" data-color="5">5</button><button class="color-btn" data-color="6">6</button><button class="color-btn" data-color="7">7</button></div>
+<div><input type="number" id="width" placeholder="Width (mm)"> <input type="number" id="drop" placeholder="Drop (mm)"> <button id="calc">Calculate Price</button></div>
+<div id="total"></div><button id="add-cart" style="display:none;">Add to Cart</button>
+
+<script>
+const rate=350;let colorChoice=1,total=0;
+const img=document.getElementById("product-img");
+document.querySelectorAll(".color-btn").forEach(btn=>btn.addEventListener("click",()=>{colorChoice=btn.dataset.color;img.src=`images/vertical${colorChoice}.jpg`;}));
+document.getElementById("calc").addEventListener("click",()=>{const w=document.getElementById("width").value/1000;const h=document.getElementById("drop").value/1000;if(!w||!h){alert("Enter dimensions");return;}const area=w*h;total=Math.round(rate*area);document.getElementById("total").innerHTML=`Total: R${total}`;document.getElementById("add-cart").style.display='inline-block';});
+document.getElementById("add-cart").addEventListener("click",()=>{let cart=JSON.parse(localStorage.getItem("cbz_cart")||"[]");cart.push({name:`Vertical Blind - Color ${colorChoice}`,price:total,qty:1});localStorage.setItem("cbz_cart",JSON.stringify(cart));if(confirm("Added to cart. View cart?"))window.location.href='../../../cart.html';});
+</script></body></html>

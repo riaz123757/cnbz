@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Curtain & Blind Zone</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+      color: #D2B66E;
+      text-align: center;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+      padding: 10px 20px;
+    }
+
+    .logo { height: 100px; }
+    .slogan {
+      font-size: 24px;
+      font-weight: 600;
+      color: #D2B66E;
+      margin-left: 20px;
+    }
+
+    .hamburger {
+      font-size: 36px;
+      cursor: pointer;
+      color: #D2B66E;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 80px;
+      right: 20px;
+      background: rgba(44, 98, 91, 0.95);
+      border-radius: 10px;
+      list-style: none;
+      padding: 10px 0;
+      width: 220px;
+    }
+
+    .nav-links.show { display: block; }
+
+    .product {
+      background: rgba(0,0,0,0.3);
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      width: 80%;
+      max-width: 600px;
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    button {
+      background: #D2B66E;
+      color: #1C1C1C;
+      border: none;
+      padding: 10px 20px;
+      margin-top: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover { background: #c2a154; }
+
+    footer {
+      padding: 20px;
+      font-size: 14px;
+      color: #D2B66E;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" class="logo">
+    <div class="slogan">Your Space, Your Style, Our Touch</div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="visualizer/index.html">Visualizer</a></li>
+      <li><a href="window-metric-pro/index.html">Metrics Pro</a></li>
+    </ul>
+  </header>
+
+  <h1>Shop Specials</h1>
+
+  <div class="product">
+    <img src="images/curtains.jpg" alt="Curtain Set">
+    <h2>Luxury Curtain Set</h2>
+    <p>Premium fabric with a touch of elegance. Now R1299.</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <div class="product">
+    <img src="images/blinds.jpg" alt="Blinds">
+    <h2>Venetian Blinds</h2>
+    <p>Modern design, perfect light control. Only R899.</p>
+    <button>Add to Cart</button>
+  </div>
+
+  <footer>© 2025 Curtain & Blind Zone</footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>

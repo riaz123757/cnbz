@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rails | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left: #47A691;
+  --right: #2E7B76;
+  --gold: #D2B66E;
+  --text: #1C1C1C;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(90deg, var(--left), var(--right));
+  color: var(--gold);
+  min-height: 100vh;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background: linear-gradient(90deg, var(--left), var(--right));
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.logo {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+}
+
+.slogan {
+  font-size: 22px;
+  font-weight: bold;
+  font-style: italic;
+  color: var(--gold);
+}
+
+/* Hamburger */
+.hamburger {
+  font-size: 30px;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 90px;
+  right: 15px;
+  background: rgba(0,0,0,0.9);
+  border-radius: 8px;
+  width: 220px;
+  text-align: left;
+  z-index: 100;
+}
+
+.nav-links.show { display: block; }
+
+.nav-links a {
+  display: block;
+  color: var(--gold);
+  text-decoration: none;
+  padding: 10px;
+}
+
+.nav-links a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Product Layout */
+.product {
+  text-align: center;
+  margin: 30px auto;
+  max-width: 900px;
+}
+
+.product img {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+}
+
+.details {
+  background: rgba(0,0,0,0.5);
+  margin-top: 10px;
+  padding: 15px;
+  border-radius: 10px;
+}
+
+.price {
+  font-size: 20px;
+  color: var(--gold);
+  font-weight: bold;
+}
+
+select {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin-left: 10px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+  color: var(--gold);
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Curtain & Blind Zone Logo" class="logo" onerror="this.src='../../../logo.png'; this.onerror=null;">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="product">
+    <img src="images/rails1.jpg" alt="Rail 1">
+    <div class="details">
+      <div class="price">R<span id="price1">450</span></div>
+      <label>Length:
+        <select onchange="updatePrice(1, this.value)">
+          <option value="1">1m</option>
+          <option value="2">2m</option>
+          <option value="2.5">2.5m</option>
+          <option value="3">3m</option>
+          <option value="4">4m</option>
+          <option value="5">5m</option>
+          <option value="6">6m</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/rails2.jpg" alt="Rail 2">
+    <div class="details">
+      <div class="price">R<span id="price2">450</span></div>
+      <label>Length:
+        <select onchange="updatePrice(2, this.value)">
+          <option value="1">1m</option>
+          <option value="2">2m</option>
+          <option value="2.5">2.5m</option>
+          <option value="3">3m</option>
+          <option value="4">4m</option>
+          <option value="5">5m</option>
+          <option value="6">6m</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/rails3.jpg" alt="Rail 3">
+    <div class="details">
+      <div class="price">R<span id="price3">450</span></div>
+      <label>Length:
+        <select onchange="updatePrice(3, this.value)">
+          <option value="1">1m</option>
+          <option value="2">2m</option>
+          <option value="2.5">2.5m</option>
+          <option value="3">3m</option>
+          <option value="4">4m</option>
+          <option value="5">5m</option>
+          <option value="6">6m</option>
+        </select>
+      </label>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click", () => {
+  document.getElementById("nav-links").classList.toggle("show");
+});
+
+function updatePrice(id, meters) {
+  const base = 450;
+  const total = Math.round(base * meters);
+  document.getElementById(`price${id}`).textContent = total;
+}
+</script>
+
+</body>
+</html>

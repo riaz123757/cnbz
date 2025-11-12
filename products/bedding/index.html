@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Bedding | Curtain & Blind Zone</title>
+
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--gold);
+  background:linear-gradient(90deg,var(--left),var(--right));
+  position:relative;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ✅ Full background like Visualizer */
+body::before {
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("../../images/bedding.jpg") center center / cover no-repeat;
+  opacity:0.55;
+  z-index:-1;
+}
+
+/* HEADER */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left {display:flex; align-items:center; gap:15px;}
+.logo {height:100px; width:auto;}
+.slogan {font-size:22px; font-weight:bold; color:var(--gold);}
+.hamburger {font-size:30px; color:var(--gold); cursor:pointer;}
+.nav-links {
+  display:none;
+  position:absolute;
+  top:90px;
+  right:15px;
+  background:rgba(0,0,0,0.9);
+  border-radius:8px;
+  padding:10px;
+  width:200px;
+}
+.nav-links.show {display:block;}
+.nav-links a {
+  display:block;
+  color:var(--gold);
+  text-decoration:none;
+  padding:8px;
+}
+
+/* MAIN */
+.container {
+  max-width:1100px;
+  margin:20px auto;
+  padding:20px;
+  background:rgba(0,0,0,0.55);
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.5);
+}
+
+/* PRODUCTS */
+.product {
+  margin-bottom:24px;
+  padding:20px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.05);
+}
+
+.product img {
+  width:100%;
+  height:auto;
+  border-radius:8px;
+  margin-bottom:12px;
+  object-fit:cover;
+}
+
+.row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  align-items:center;
+}
+
+label {
+  display:flex;
+  flex-direction:column;
+  color:var(--gold);
+  font-weight:700;
+}
+
+select, input[type="number"] {
+  background:transparent;
+  border:1px solid rgba(210,182,110,0.6);
+  color:var(--gold);
+  padding:8px;
+  border-radius:6px;
+  width:120px;
+}
+
+.price {
+  font-weight:800;
+  font-size:18px;
+  text-align:right;
+  margin-left:auto;
+}
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+
+.btn {
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:800;
+  margin-top:10px;
+}
+
+footer {text-align:center;padding:18px;color:var(--gold);}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo" onerror="this.src='../../../logo.png';">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1 style="margin-bottom:10px;">Luxury Bedding Collection</h1>
+  <p style="margin-bottom:18px;">Select your bed size and quantity to calculate the total cost.</p>
+
+  <!-- Bedding 1 -->
+  <section class="product" data-price-single="950" data-price-double="1250" data-price-queen="1450" data-price-king="1650">
+    <img src="images/bedding1.jpg" alt="Classic Bedding Set">
+    <div class="row">
+      <label>Size
+        <select class="size">
+          <option value="single">Single</option>
+          <option value="double">Double</option>
+          <option value="queen">Queen</option>
+          <option value="king">King</option>
+        </select>
+      </label>
+      <label>Quantity<input type="number" class="qty" value="1" min="1"></label>
+      <div class="price">R <span class="total">950</span></div>
+    </div>
+    <div class="controls">
+      <div>Base prices: Single R950 | Double R1250 | Queen R1450 | King R1650</div>
+      <button class="btn add-cart">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Bedding 2 -->
+  <section class="product" data-price-single="1150" data-price-double="1350" data-price-queen="1600" data-price-king="1850">
+    <img src="images/bedding2.jpg" alt="Modern Bedding Set">
+    <div class="row">
+      <label>Size
+        <select class="size">
+          <option value="single">Single</option>
+          <option value="double">Double</option>
+          <option value="queen">Queen</option>
+          <option value="king">King</option>
+        </select>
+      </label>
+      <label>Quantity<input type="number" class="qty" value="1" min="1"></label>
+      <div class="price">R <span class="total">1150</span></div>
+    </div>
+    <div class="controls">
+      <div>Base prices: Single R1150 | Double R1350 | Queen R1600 | King R1850</div>
+      <button class="btn add-cart">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+
+document.querySelectorAll(".product").forEach(prod=>{
+  const size=prod.querySelector(".size");
+  const qty=prod.querySelector(".qty");
+  const totalEl=prod.querySelector(".total");
+  const update=()=>{
+    const val=size.value;
+    const price=parseFloat(prod.dataset["price-"+val]);
+    const total=(price*(parseInt(qty.value)||1)).toFixed(2);
+    totalEl.textContent=total;
+  };
+  [size,qty].forEach(el=>el.addEventListener("input",update));
+  update();
+
+  prod.querySelector(".add-cart").addEventListener("click",()=>{
+    const cart=JSON.parse(localStorage.getItem("cbz_cart")||"[]");
+    cart.push({
+      id:"bedding-"+Date.now(),
+      name:prod.querySelector("img").alt+" ("+size.value+")",
+      price:parseFloat(totalEl.textContent),
+      qty:parseInt(qty.value)||1
+    });
+    localStorage.setItem("cbz_cart",JSON.stringify(cart));
+    alert(prod.querySelector("img").alt+" added to cart.");
+  });
+});
+</script>
+</body>
+</html>

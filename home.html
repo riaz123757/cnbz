@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curtain & Blind Zone | Home</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+      color: #D2B66E;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+      padding: 10px 20px;
+      position: relative;
+      z-index: 1000;
+    }
+
+    .logo {
+      height: 100px;
+    }
+
+    .slogan {
+      font-size: 24px;
+      font-weight: 600;
+      color: #D2B66E;
+      margin-left: 20px;
+    }
+
+    .hamburger {
+      font-size: 36px;
+      cursor: pointer;
+      color: #D2B66E;
+      display: block;
+    }
+
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 80px;
+      right: 20px;
+      background: rgba(44, 98, 91, 0.95);
+      border-radius: 10px;
+      list-style: none;
+      padding: 10px 0;
+      width: 220px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 999;
+    }
+
+    .nav-links.show {
+      display: block;
+    }
+
+    .nav-links li {
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    .nav-links li a {
+      text-decoration: none;
+      color: #D2B66E;
+      font-weight: 600;
+      font-size: 18px;
+      display: block;
+      transition: 0.3s;
+    }
+
+    .nav-links li a:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+    }
+
+    .department {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #D2B66E;
+      margin-bottom: 14px;
+    }
+
+    .department h2 {
+      font-size: 36px;
+      text-shadow: 2px 2px 6px #000;
+      margin-bottom: 10px;
+    }
+
+    .department button {
+      background-color: #D2B66E;
+      color: #1C1C1C;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 24px;
+      cursor: pointer;
+      font-size: 18px;
+      transition: 0.3s;
+    }
+
+    .department button:hover {
+      background-color: #c2a154;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #D2B66E;
+      background: linear-gradient(to right, #47A691, #2E7B76);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="Curtain & Blind Zone" class="logo" />
+    <div class="slogan">Your Space, Your Style, Our Touch</div>
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="index.html">Shop</a></li>
+      <li><a href="products/curtains/index.html">Curtains</a></li>
+      <li><a href="products/blinds/index.html">Blinds</a></li>
+      <li><a href="products/flooring/index.html">Flooring</a></li>
+      <li><a href="products/rails/index.html">Rails</a></li>
+      <li><a href="products/bedding/index.html">Bedding</a></li>
+      <li><a href="visualizer/index.html">Visualizer</a></li>
+      <li><a href="window-metrics-pro/index.html">window Metrics Pro</a></li>
+    </ul>
+  </header>
+
+  <section class="department" style="background-image:url('images/dept-curtains.jpg')">
+    <h2>Curtains</h2>
+    <button onclick="location.href='products/curtains/index.html'">View Curtains</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/dept-blinds.jpg')">
+    <h2>Blinds</h2>
+    <button onclick="location.href='products/blinds/index.html'">View Blinds</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/dept-flooring.jpg')">
+    <h2>Flooring</h2>
+    <button onclick="location.href='products/flooring/index.html'">View Flooring</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/rails.jpg'), url('products/rails/images/rails1.jpg')">
+    <h2>Rails</h2>
+    <button onclick="location.href='products/rails/index.html'">View Rails</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/dept-solar.jpg')">
+    <h2>Solar</h2>
+    <button onclick="location.href='products/solar/index.html'">View Solar</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/bedding.jpg'), url('products/bedding/images/bedding1.jpg')">
+    <h2>Bedding</h2>
+    <button onclick="location.href='products/bedding/index.html'">View Bedding</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/window-metrics-pro.jpg')">
+    <h2>Window Metrics Pro</h2>
+    <button onclick="location.href='windowmetricspro/index.html'">Launch Metrics Pro</button>
+  </section>
+
+  <section class="department" style="background-image:url('images/visualizer.jpg')">
+    <h2>Visualizer</h2>
+    <button onclick="location.href='visualizer/index.html'">Open Visualizer</button>
+  </section>
+
+  <footer>
+    © 2025 Curtain & Blind Zone. All Rights Reserved.
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      const nav = document.getElementById("navLinks");
+      nav.classList.toggle("show");
+    }
+  </script>
+</body>
+</html>

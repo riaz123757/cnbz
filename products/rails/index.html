@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rails | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+* {box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family:Arial, sans-serif;
+  color:var(--gold);
+  background:linear-gradient(90deg,var(--left),var(--right));
+  min-height:100vh;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left {display:flex;align-items:center;gap:15px;}
+.logo {height:140px;width:auto;}
+.slogan {font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger {font-size:30px;color:var(--gold);cursor:pointer;}
+.nav-links {display:none;position:absolute;top:100px;right:15px;background:rgba(0,0,0,0.9);border-radius:8px;width:200px;z-index:99;}
+.nav-links.show {display:block;}
+.nav-links a {display:block;color:var(--gold);padding:10px;text-decoration:none;}
+.nav-links a:hover {background:rgba(255,255,255,0.1);}
+main {padding:20px;text-align:center;}
+h2 {margin-bottom:10px;}
+.department {
+  position:relative;
+  margin:20px auto;
+  max-width:1200px;
+  border-radius:12px;
+  overflow:hidden;
+}
+.department img {
+  width:100%;
+  height:auto;
+  display:block;
+  filter:brightness(0.8);
+  transition:transform 0.4s ease;
+}
+.department:hover img {transform:scale(1.02);}
+.department a {
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(0,0,0,0.6);
+  color:var(--gold);
+  text-decoration:none;
+  font-size:24px;
+  font-weight:bold;
+  padding:14px 26px;
+  border-radius:10px;
+  transition:background 0.3s ease;
+}
+.department a:hover {background:var(--gold);color:var(--text);}
+footer {text-align:center;padding:15px;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo" onerror="this.src='../../../logo.png'; this.onerror=null;">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2>Choose Your Rail Type</h2>
+  <p>Select the perfect rail or rod option for your space below.</p>
+
+  <div class="department">
+    <img src="rails/images/rails1.jpg" alt="Standard Rails">
+    <a href="rails/index.html">Standard Rails</a>
+  </div>
+
+  <div class="department">
+    <img src="rods/images/rods1.jpg" alt="Curtain Rods">
+    <a href="rods/index.html">Curtain Rods</a>
+  </div>
+
+  <div class="department">
+    <img src="motorized-rails/images/motorized-rails1.jpg" alt="Motorized Rails">
+    <a href="motorized-rails/index.html">Motorized Rails</a>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify Access - Window Metrics Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    function verifyCode() {
+      const code = document.getElementById('accessCode').value.trim();
+      if (code === "WMP2025" || code === "SUBSCRIBER") {
+        window.location.href = "metric-pro.html";
+      } else {
+        alert("Invalid or expired access code. Please check and try again.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" class="logo" alt="Logo" />
+    <h1>Access Verification</h1>
+  </header>
+
+  <main>
+    <section class="verify-section">
+      <p>Enter the access code you received after payment:</p>
+      <input type="text" id="accessCode" placeholder="Enter Access Code" />
+      <button class="btn-primary" onclick="verifyCode()">Verify</button>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Curtain & Blind Zone</p>
+  </footer>
+</body>
+</html>

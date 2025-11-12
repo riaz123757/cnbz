@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rods | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+* {box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family:Arial, sans-serif;
+  background:linear-gradient(90deg,var(--left),var(--right));
+  color:var(--gold);
+  min-height:100vh;
+}
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 25px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left {display:flex;align-items:center;gap:15px;}
+.logo {height:140px;width:auto;}
+.slogan {font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger {font-size:30px;color:var(--gold);cursor:pointer;}
+.nav-links {display:none;position:absolute;top:100px;right:15px;background:rgba(0,0,0,0.9);border-radius:8px;width:200px;z-index:99;}
+.nav-links.show {display:block;}
+.nav-links a {display:block;color:var(--gold);padding:10px;text-decoration:none;}
+.nav-links a:hover {background:rgba(255,255,255,0.1);}
+main {padding:20px;text-align:center;}
+.product {
+  max-width:1200px;
+  margin:20px auto;
+  background:rgba(0,0,0,0.5);
+  border-radius:12px;
+  padding:20px;
+}
+.product img {
+  width:100%;
+  height:auto;
+  border-radius:10px;
+  margin-bottom:10px;
+}
+.price-box {
+  margin-top:10px;
+  background:rgba(255,255,255,0.08);
+  border-radius:8px;
+  padding:15px;
+}
+input[type=number] {
+  width:70px;
+  padding:5px;
+  border:1px solid var(--gold);
+  border-radius:5px;
+  color:var(--gold);
+  background:transparent;
+  text-align:center;
+}
+button {
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  padding:8px 15px;
+  border-radius:5px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-top:8px;
+}
+footer {text-align:center;padding:15px;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo" onerror="this.src='../../../logo.png'; this.onerror=null;">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <h2>Rods Collection</h2>
+  <p>Explore our premium selection of curtain rods designed for durability and style.</p>
+
+  <div class="product">
+    <img src="images/rods1.jpg" alt="Rod Design 1">
+    <div class="price-box">
+      <p><strong>Rod Design 1</strong></p>
+      <label>Length (m): <input type="number" id="len1" min="1" max="6" step="0.5" value="1"></label>
+      <p>Price per meter: R450</p>
+      <p>Total: R<span id="price1">450</span></p>
+      <button onclick="updatePrice('len1','price1',450)">Update</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/rods2.jpg" alt="Rod Design 2">
+    <div class="price-box">
+      <p><strong>Rod Design 2</strong></p>
+      <label>Length (m): <input type="number" id="len2" min="1" max="6" step="0.5" value="1"></label>
+      <p>Price per meter: R480</p>
+      <p>Total: R<span id="price2">480</span></p>
+      <button onclick="updatePrice('len2','price2',480)">Update</button>
+    </div>
+  </div>
+
+  <div class="product">
+    <img src="images/rods3.jpg" alt="Rod Design 3">
+    <div class="price-box">
+      <p><strong>Rod Design 3</strong></p>
+      <label>Length (m): <input type="number" id="len3" min="1" max="6" step="0.5" value="1"></label>
+      <p>Price per meter: R500</p>
+      <p>Total: R<span id="price3">500</span></p>
+      <button onclick="updatePrice('len3','price3',500)">Update</button>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+function updatePrice(lenId,priceId,rate){
+  const len=parseFloat(document.getElementById(lenId).value)||1;
+  document.getElementById(priceId).innerText=(len*rate).toFixed(2);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment - Window Metrics Pro</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <img src="../images/logo.png" class="logo" alt="Logo" />
+    <h1>Payment Options</h1>
+  </header>
+
+  <main>
+    <section class="payment-section">
+      <p>Choose your preferred payment method to unlock access:</p>
+      <div class="payment-buttons">
+        <button class="paypal-btn" onclick="window.location.href='verify.html?method=paypal'">Pay with PayPal</button>
+        <button class="bank-btn" onclick="window.location.href='verify.html?method=bank'">Bank Transfer</button>
+      </div>
+      <p class="note">Once your payment is verified, you’ll receive a code to access the AR Visualizer.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Curtain & Blind Zone</p>
+  </footer>
+</body>
+</html>

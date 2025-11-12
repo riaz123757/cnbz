@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinds | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:Arial,sans-serif;
+  color:var(--gold);
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ✅ Full-page background image including header */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("../../images/dept-blinds.jpg") center/cover no-repeat;
+  opacity:0.55;
+  z-index:-1;
+}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+}
+.header-left{display:flex;align-items:center;gap:15px;}
+.logo{height:130px;}
+.slogan{font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger{font-size:30px;color:var(--gold);cursor:pointer;}
+.nav-links{display:none;position:absolute;top:100px;right:15px;
+  background:rgba(0,0,0,0.9);border-radius:8px;width:200px;z-index:99;}
+.nav-links.show{display:block;}
+.nav-links a{display:block;color:var(--gold);padding:10px;text-decoration:none;}
+.nav-links a:hover{background:rgba(255,255,255,0.1);}
+
+/* ✅ Products vertically stacked */
+main{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:30px;
+  padding:40px 20px;
+}
+.product{
+  background:rgba(0,0,0,0.55);
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.5);
+  padding:15px;
+  text-align:center;
+  width:90%;
+  max-width:1000px;
+}
+.product img{
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid var(--gold);
+}
+.product h3{margin:10px 0;color:var(--gold);}
+.btn{
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  border-radius:6px;
+  padding:10px 22px;
+  cursor:pointer;
+  font-weight:bold;
+  text-decoration:none;
+  margin-top:5px;
+}
+footer{text-align:center;padding:15px;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="product">
+    <img src="sng-roller/images/sng-roller1.jpg" alt="Single Roller">
+    <h3>Single Roller Blinds</h3>
+    <a href="sng-roller/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="product">
+    <img src="dbl-roller/images/dbl-roller1.jpg" alt="Double Roller">
+    <h3>Double Roller Blinds</h3>
+    <a href="dbl-roller/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="product">
+    <img src="wooden/images/wooden1.jpg" alt="Wooden Blinds">
+    <h3>Wooden Blinds</h3>
+    <a href="wooden/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="product">
+    <img src="venetian/images/venetian1.jpg" alt="Venetian Blinds">
+    <h3>Venetian Blinds</h3>
+    <a href="venetian/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="product">
+    <img src="vertical/images/vertical1.jpg" alt="Vertical Blinds">
+    <h3>Vertical Blinds</h3>
+    <a href="vertical/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="product">
+    <img src="zebra/images/zebra1.jpg" alt="Zebra Blinds">
+    <h3>Zebra Blinds</h3>
+    <a href="zebra/index.html" class="btn">Shop Now</a>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

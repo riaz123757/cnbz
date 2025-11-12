@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Window Metrics Pro | Curtain & Blind Zone</title>
+
+<style>
+:root{
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--gold);
+  background: linear-gradient(90deg, var(--left), var(--right));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url("../images/window-metrics-pro.jpg") center/cover no-repeat;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left{
+  display:flex;
+  align-items:center;
+  gap:24px;
+}
+.logo{
+  height:150px;
+  width:auto;
+  object-fit:contain;
+  filter:drop-shadow(0 5px 10px rgba(0,0,0,0.4));
+}
+.slogan{
+  font-size:26px;
+  font-weight:700;
+  color:var(--gold);
+  text-transform:uppercase;
+  font-style:italic;
+}
+.hamburger{
+  font-size:30px;
+  color:var(--gold);
+  cursor:pointer;
+}
+.nav-links{
+  display:none;
+  position:absolute;
+  top:100px;
+  right:20px;
+  background:rgba(0,0,0,0.9);
+  border-radius:8px;
+  width:220px;
+  z-index:99;
+}
+.nav-links.show{display:block}
+.nav-links a{
+  color:var(--gold);
+  display:block;
+  padding:10px 14px;
+  text-decoration:none;
+  font-weight:bold;
+}
+.nav-links a:hover{background:rgba(255,255,255,0.1);}
+
+/* content */
+.main-wrap{
+  max-width:1000px;
+  margin:20px auto;
+  padding:0 18px;
+}
+.intro{
+  background:rgba(0,0,0,0.55);
+  padding:20px;
+  border-radius:10px;
+  text-align:center;
+  margin-bottom:20px;
+}
+.intro h1{font-size:30px;margin-bottom:8px}
+.intro p{line-height:1.6}
+
+.tool{
+  background:rgba(0,0,0,0.55);
+  border-radius:10px;
+  padding:20px;
+  text-align:center;
+}
+.btn{
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  padding:10px 16px;
+  border-radius:6px;
+  font-weight:700;
+  cursor:pointer;
+  margin:6px;
+}
+.btn:hover{background:#e1c675;}
+.btn.ghost{
+  background:transparent;
+  border:1px solid var(--gold);
+  color:var(--gold);
+}
+#preview{
+  display:none;
+  max-width:100%;
+  border:3px solid var(--gold);
+  border-radius:10px;
+  margin-top:15px;
+}
+.product-buttons{
+  display:none;
+  margin-top:12px;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+}
+.product-buttons button{
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+}
+.quote{
+  display:none;
+  margin-top:15px;
+  background:rgba(255,255,255,0.05);
+  padding:14px;
+  border-radius:10px;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  color:var(--gold);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="logo.png" alt="Curtain & Blind Zone Logo" class="logo">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+
+  <div>
+    <span class="hamburger" id="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="home.html">Home</a>
+      <a href="index.html">Shop</a>
+      <a href="visualizer/index.html">Visualizer</a>
+      <a href="window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+  <section class="intro">
+    <h1>Window Metrics Pro</h1>
+    <p>
+      Window Metrics Pro allows clients to upload a photo or use the AR camera to capture their
+      window or floor measurements automatically in centimetres.  
+      Choose your preferred products — curtains, blinds, rails, flooring, solar, or bedding — and
+      generate a detailed quote before checkout.  
+      <strong>This is a premium feature for subscribed users.</strong>
+    </p>
+  </section>
+
+  <section class="tool">
+    <label for="upload" class="btn ghost">Upload Photo</label>
+    <input id="upload" type="file" accept="image/*" hidden>
+    <button id="camera" class="btn">Use Camera (AR)</button>
+
+    <img id="preview" alt="Preview">
+
+    <div id="buttons" class="product-buttons">
+      <button>Curtains</button>
+      <button>Blinds</button>
+      <button>Rails</button>
+      <button>Flooring</button>
+      <button>Solar</button>
+      <button>Bedding</button>
+    </div>
+
+    <div>
+      <button id="quote" class="btn">Generate Quote</button>
+      <button id="addCart" class="btn ghost">Add to Cart</button>
+      <button id="clear" class="btn ghost">Clear</button>
+    </div>
+
+    <div id="quoteBox" class="quote"></div>
+  </section>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+const upload=document.getElementById("upload");
+const camera=document.getElementById("camera");
+const preview=document.getElementById("preview");
+const buttons=document.getElementById("buttons");
+const quoteBox=document.getElementById("quoteBox");
+
+document.getElementById("hamburger").onclick=()=>document.getElementById("nav-links").classList.toggle("show");
+
+upload.onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=x=>{
+    preview.src=x.target.result;
+    preview.style.display="block";
+    buttons.style.display="flex";
+    quoteBox.style.display="none";
+  };
+  r.readAsDataURL(f);
+};
+
+camera.onclick=async()=>{
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:"environment"}});
+    const v=document.createElement("video");
+    v.autoplay=true; v.srcObject=stream;
+    document.body.appendChild(v);
+    setTimeout(()=>{
+      const c=document.createElement("canvas");
+      c.width=v.videoWidth; c.height=v.videoHeight;
+      c.getContext("2d").drawImage(v,0,0);
+      preview.src=c.toDataURL("image/jpeg");
+      preview.style.display="block";
+      buttons.style.display="flex";
+      v.pause(); stream.getTracks().forEach(t=>t.stop());
+      v.remove();
+    },700);
+  }catch(err){alert("Camera unavailable, please upload photo instead.");}
+};
+
+document.getElementById("quote").onclick=()=>{
+  if(!preview.src)return alert("Please upload or capture a photo first.");
+  const products=[...buttons.querySelectorAll("button")].filter(b=>b.classList.contains("active")).map(b=>b.textContent);
+  if(!products.length)return alert("Select at least one product.");
+  quoteBox.style.display="block";
+  quoteBox.innerHTML=`<strong>Quote Generated:</strong><br>${products.join(", ")}<br><em>Estimated based on image dimensions.</em>`;
+};
+
+buttons.onclick=e=>{
+  if(e.target.tagName!=="BUTTON")return;
+  e.target.classList.toggle("active");
+  e.target.style.opacity=e.target.classList.contains("active")?"1":"0.6";
+};
+</script>
+
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woven Blockout Curtains | Curtain & Blind Zone</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(90deg, #47A691, #2E7B76);
+    color: #D2B66E;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background: linear-gradient(90deg, #47A691, #2E7B76);
+  }
+  .logo { height: 70px; }
+  nav a {
+    margin-left: 15px;
+    text-decoration: none;
+    color: #D2B66E;
+    font-weight: bold;
+  }
+  .product-container { text-align: center; margin-top: 20px; }
+  .main-image {
+    width: 100%;
+    max-height: 90vh;
+    object-fit: cover;
+    border-radius: 10px;
+  }
+  .color-buttons { margin-top: 15px; }
+  .color-btn {
+    background: #D2B66E;
+    border: none;
+    color: #2E7B76;
+    font-weight: bold;
+    margin: 5px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  .color-btn:hover { background: #c9a857; }
+  .price-section { margin-top: 20px; font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img src="../../../images/logo.jpg" alt="Curtain & Blind Zone" class="logo">
+    <span style="font-style:italic;font-weight:bold;">Your Space, Your Style, Our Touch</span>
+  </div>
+  <nav>
+    <a href="../../../index.html">Home</a>
+    <a href="../../curtains/index.html">Curtains</a>
+    <a href="../../blinds/index.html">Blinds</a>
+  </nav>
+</header>
+
+<div class="product-container">
+  <h1>Woven Blockout Curtains</h1>
+  <p>2.30m width — Available in 7 color options.</p>
+  <img id="mainImage" src="images/w-blockout1.jpg" class="main-image" alt="">
+  <div class="color-buttons">
+    <button class="color-btn" onclick="changeImage(1)">Color 1</button>
+    <button class="color-btn" onclick="changeImage(2)">Color 2</button>
+    <button class="color-btn" onclick="changeImage(3)">Color 3</button>
+    <button class="color-btn" onclick="changeImage(4)">Color 4</button>
+    <button class="color-btn" onclick="changeImage(5)">Color 5</button>
+    <button class="color-btn" onclick="changeImage(6)">Color 6</button>
+    <button class="color-btn" onclick="changeImage(7)">Color 7</button>
+  </div>
+  <div class="price-section">Tape R249 | Eyelets R330<br>+R30 for Long Drop</div>
+</div>
+<script>
+  function changeImage(num) {
+    document.getElementById("mainImage").src = `images/w-blockout${num}.jpg`;
+  }
+</script>
+</body>
+</html>

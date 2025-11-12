@@ -1,0 +1,259 @@
+/* Global Variables for Consistency (Turquoise/Neon Green Theme) */
+:root {
+  --brand-primary: #00CED1; /* Dark Turquoise */
+  --brand-secondary: #00b5b8;
+  --brand-accent: #39FF14; /* Neon Green */
+  --brand-text: #1C1C1C;
+  --brand-bg: #f4f4f4;
+}
+
+body {
+  background: var(--brand-bg);
+  color: var(--brand-text);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+}
+
+/* Header and Navigation Styles (Copied from Home Page) */
+header {
+  background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo { height: 60px; }
+.slogan { color: white; font-style: italic; font-weight: 600; }
+
+/* Navigation links */
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 30px;
+}
+.main-nav a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    padding: 5px 10px;
+    transition: color 0.3s, border-bottom 0.3s;
+}
+.main-nav a:hover {
+    color: var(--brand-accent);
+    border-bottom: 2px solid var(--brand-accent);
+}
+
+main {
+  max-width: 1200px; /* Wider main area */
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 { text-align: center; color: var(--brand-secondary); }
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0 25px;
+}
+
+.cat-btn {
+  background: var(--brand-secondary); /* Turquoise button */
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.cat-btn:hover { background: var(--brand-primary); }
+.cat-btn.active { border: 2px solid var(--brand-accent); } /* Highlight active selection */
+
+.upload-area {
+  border: 2px dashed var(--brand-secondary);
+  background: white;
+  text-align: center;
+  padding: 25px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.preview {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.preview img {
+  width: 160px;
+  height: 120px;
+  border-radius: 8px;
+  cursor: pointer;
+  object-fit: cover;
+  border: 2px solid transparent;
+}
+.preview img:hover { border-color: var(--brand-accent); }
+
+/* --- Enlarged View (Modal) Styles --- */
+#enlarged {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 1500;
+  overflow: auto; 
+}
+
+/* This is the visualization area that uses the uploaded image as background */
+#visualizationArea {
+  position: relative;
+  width: 90vw; 
+  max-width: 1000px;
+  height: 80vh; 
+  max-height: 700px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+  margin-bottom: 10px;
+}
+
+/* New: Product Selection Sidebar */
+.product-sidebar {
+    position: absolute;
+    top: 50%;
+    right: -200px; /* Start off-screen */
+    transform: translateY(-50%);
+    width: 180px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: right 0.3s ease-out;
+    display: none; 
+    max-height: 80vh;
+    overflow-y: auto;
+    z-index: 1650;
+}
+
+.product-sidebar.visible {
+    right: 20px; /* Slide onto screen */
+    display: block;
+}
+
+.product-thumb {
+    width: 70px;
+    height: 70px;
+    margin: 5px;
+    border: 3px solid transparent;
+    cursor: pointer;
+    object-fit: cover;
+    display: inline-block;
+    border-radius: 4px;
+    transition: border-color 0.2s;
+}
+
+.product-thumb:hover, .product-thumb.selected {
+    border-color: var(--brand-accent);
+}
+
+/* Layer for Draggable Product */
+.overlay-item {
+  position: absolute;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 4px;
+  opacity: 1; 
+  cursor: grab;
+  z-index: 1600;
+  width: 250px; 
+  height: 250px;
+}
+
+.overlay-item:active {
+  cursor: grabbing;
+}
+
+.overlay-label {
+  display: none; 
+}
+
+.modal-controls {
+  position: fixed;
+  bottom: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  z-index: 1700;
+}
+
+/* Button consistency with homepage */
+.btn {
+  background: var(--brand-accent); /* Neon Green */
+  color: var(--brand-text);
+  font-weight: bold;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+  transition: background 0.2s, transform 0.2s;
+}
+.btn:hover { 
+    background: #76ff4f; 
+    transform: translateY(-2px);
+}
+
+.popup {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.7);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+.popup-content {
+  background: white;
+  color: var(--brand-text);
+  padding: 20px 30px;
+  border: 2px solid var(--brand-accent);
+  border-radius: 10px;
+  text-align: center;
+  width: 300px;
+}
+.popup-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+}
+.popup-buttons button {
+  background: var(--brand-accent);
+  color: var(--brand-text);
+  font-weight: bold;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+footer {
+  display: none;
+}

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curtains | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:Arial,sans-serif;
+  color:var(--gold);
+  background:linear-gradient(90deg,var(--left),var(--right));
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ✅ Background image behind everything */
+body::before{
+  content:"";
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:url("../../images/dept-curtains.jpg") center/cover no-repeat;
+  opacity:0.45;
+  z-index:-1;
+}
+
+/* Header */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left{display:flex;align-items:center;gap:15px;}
+.logo{height:130px;}
+.slogan{font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger{font-size:30px;color:var(--gold);cursor:pointer;}
+.nav-links{display:none;position:absolute;top:100px;right:15px;
+  background:rgba(0,0,0,0.9);border-radius:8px;width:200px;z-index:99;}
+.nav-links.show{display:block;}
+.nav-links a{display:block;color:var(--gold);padding:10px;text-decoration:none;}
+.nav-links a:hover{background:rgba(255,255,255,0.1);}
+
+/* Categories */
+main{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:25px;
+  padding:40px 20px;
+}
+.category{
+  background:rgba(0,0,0,0.55);
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.5);
+  text-align:center;
+  width:330px;
+  transition:transform .3s;
+}
+.category:hover{transform:scale(1.05);}
+.category img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:8px;
+  border:2px solid var(--gold);
+}
+.category h3{margin:10px 0;color:var(--gold);}
+.btn{
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  border-radius:6px;
+  padding:8px 18px;
+  cursor:pointer;
+  font-weight:bold;
+  text-decoration:none;
+}
+footer{text-align:center;padding:15px;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="category">
+    <img src="w-blockout/images/w-blockout1.jpg" alt="Woven Blockout">
+    <h3>Woven Blockout</h3>
+    <a href="w-blockout/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="category">
+    <img src="printed/images/printed1.jpg" alt="Printed Curtains">
+    <h3>Printed Curtains</h3>
+    <a href="printed/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="category">
+    <img src="sheers-plain/images/sheers-plain1.jpg" alt="Sheers Plain">
+    <h3>Sheers Plain</h3>
+    <a href="sheers-plain/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="category">
+    <img src="sheers-pattern/images/sheers-pattern1.jpg" alt="Sheers Pattern">
+    <h3>Sheers Pattern</h3>
+    <a href="sheers-pattern/index.html" class="btn">Shop Now</a>
+  </div>
+
+  <div class="category">
+    <img src="selflined/images/selflined1.jpg" alt="Self Lined">
+    <h3>Self Lined</h3>
+    <a href="selflined/index.html" class="btn">Shop Now</a>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+</script>
+
+</body>
+</html>

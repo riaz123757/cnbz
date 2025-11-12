@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sheers Plain | Curtain & Blind Zone</title>
+<style>
+  body{font-family:Arial,sans-serif;margin:0;background:#00CED1;color:#1C1C1C}
+  header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:linear-gradient(90deg,#00b5b8,#00CED1)}
+  .logo{height:70px}
+  nav a{margin-left:15px;text-decoration:none;color:white;font-weight:bold}
+  .product-container{text-align:center;margin-top:20px}
+  .main-image{width:100%;max-height:90vh;object-fit:cover;border-radius:10px}
+  .color-buttons{margin-top:15px}
+  .color-btn{background:#39FF14;border:none;color:#1C1C1C;font-weight:bold;margin:5px;padding:10px 20px;border-radius:5px;cursor:pointer}
+  .color-btn:hover{background:#2ce20f}
+  .price-section{margin-top:20px;font-size:18px;font-weight:bold}
+</style>
+</head>
+<body>
+<header>
+  <div style="display:flex;align-items:center;gap:10px">
+    <img src="../../../images/logo.jpg" class="logo">
+    <span style="color:white;font-style:italic;font-weight:bold;">Your Space, Your Style, Our Touch</span>
+  </div>
+  <nav>
+    <a href="../../../index.html">Home</a>
+    <a href="../../curtains/index.html">Curtains</a>
+    <a href="../../blinds/index.html">Blinds</a>
+  </nav>
+</header>
+
+<div class="product-container">
+  <h1>Plain Sheer Curtains</h1>
+  <p>5m width — Available in 3 color options.</p>
+  <img id="mainImage" src="images/sheers-plain1.jpg" class="main-image" alt="">
+  <div class="color-buttons">
+    <button class="color-btn" onclick="changeImage(1)">Color 1</button>
+    <button class="color-btn" onclick="changeImage(2)">Color 2</button>
+    <button class="color-btn" onclick="changeImage(3)">Color 3</button>
+  </div>
+  <div class="price-section">Tape R300 | Eyelets R360<br>+R30 for Long Drop</div>
+</div>
+<script>
+  function changeImage(num){document.getElementById("mainImage").src=`images/sheers-plain${num}.jpg`;}
+</script>
+</body>
+</html>

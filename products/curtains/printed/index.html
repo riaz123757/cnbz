@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printed Curtains | Curtain & Blind Zone</title>
+  <link rel="stylesheet" href="../../../styles.css">
+  <style>
+    body { background-color: #00CED1; color: #1C1C1C; font-family: Arial, sans-serif; margin: 0; }
+    header { background: linear-gradient(90deg, #00CED1, #39FF14); color: #1C1C1C; display: flex; align-items: center; justify-content: space-between; padding: 10px 20px; }
+    .logo { height: 60px; }
+    .slogan { font-weight: bold; font-style: italic; font-size: 16px; color: #1C1C1C; }
+    .navbar { position: relative; }
+    .nav-links { list-style: none; display: none; flex-direction: column; background-color: #fff; position: absolute; top: 60px; right: 10px; border-radius: 5px; box-shadow: 0 0 5px #ccc; }
+    .nav-links li { padding: 10px; text-align: center; }
+    .nav-links li a { text-decoration: none; color: #1C1C1C; }
+    .hamburger { font-size: 30px; cursor: pointer; }
+    .nav-links.show { display: flex; }
+    main { text-align: center; padding: 40px 20px; }
+    .product-img { width: 320px; border-radius: 12px; border: 3px solid #39FF14; margin-bottom: 20px; }
+    .color-btn, .price-btn { border: none; border-radius: 5px; cursor: pointer; transition: 0.3s; font-weight: bold; }
+    .color-btn { background-color: #39FF14; color: #1C1C1C; padding: 8px 12px; margin: 5px; }
+    .color-btn.active { background-color: #1C1C1C; color: #39FF14; }
+    .price-btn { margin: 8px; padding: 10px 20px; background: #39FF14; color: #1C1C1C; border-radius: 6px; }
+    .price-btn:hover { background: #32e110; }
+    .qty-box { margin: 15px 0; display: inline-block; }
+    .qty-box input { width: 60px; padding: 5px; border: 2px solid #39FF14; border-radius: 5px; text-align: center; font-size: 16px; color: #1C1C1C; }
+    footer { text-align: center; padding: 15px; background: #1C1C1C; color: #39FF14; margin-top: 30px; }
+    #popup { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border: 2px solid #39FF14; border-radius: 10px; padding: 20px 30px; display: none; text-align: center; z-index: 999; }
+    #popup button { background: #00CED1; color: #1C1C1C; border: none; padding: 10px 20px; margin: 10px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    #popup button:hover { background: #39FF14; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <img src="../../../logo.png" class="logo" alt="Curtain & Blind Zone">
+    <div class="slogan">Affordable lifestyle for everyday people</div>
+    <div class="navbar">
+      <div class="hamburger" id="hamburger">☰</div>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../../index.html">Home</a></li>
+        <li><a href="../../curtains/index.html">Curtains</a></li>
+        <li><a href="../../blinds/index.html">Blinds</a></li>
+        <li><a href="../../flooring/index.html">Flooring</a></li>
+        <li><a href="../../rails/index.html">Rails</a></li>
+        <li><a href="../../../visualizer/index.html">Visualizer</a></li>
+        <li><a href="../../../window-metric-pro/index.html">Window Metrics Pro</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <h1>Printed Curtains</h1>
+    <p>2.30m width printed fabric curtains. Available in short (220cm) and long drop (250cm).</p>
+
+    <img src="images/printed1.jpg" id="main-img" class="product-img" alt="Printed Curtain">
+
+    <div>
+      <button class="color-btn" onclick="changeImage(1)">1</button>
+      <button class="color-btn" onclick="changeImage(2)">2</button>
+      <button class="color-btn" onclick="changeImage(3)">3</button>
+      <button class="color-btn" onclick="changeImage(4)">4</button>
+      <button class="color-btn" onclick="changeImage(5)">5</button>
+      <button class="color-btn" onclick="changeImage(6)">6</button>
+      <button class="color-btn" onclick="changeImage(7)">7</button>
+    </div>
+
+    <div class="qty-box">
+      <label>Qty:</label>
+      <input type="number" id="qty" value="1" min="1">
+    </div>
+
+    <div>
+      <button class="price-btn" onclick="addToCart('Tape 220 cm', 350)">Tape 220 cm – R350</button>
+      <button class="price-btn" onclick="addToCart('Tape 250 cm', 380)">Tape 250 cm – R380</button>
+      <button class="price-btn" onclick="addToCart('Eyelet 220 cm', 420)">Eyelet 220 cm – R420</button>
+      <button class="price-btn" onclick="addToCart('Eyelet 250 cm', 450)">Eyelet 250 cm – R450</button>
+    </div>
+
+    <p><a href="../index.html" style="font-weight:bold;color:#1C1C1C;">← Back to Curtains</a></p>
+  </main>
+
+  <div id="popup">
+    <p id="popup-msg"></p>
+    <button onclick="window.location.href='../../../cart.html'">Go to Cart</button>
+    <button onclick="closePopup()">Continue Shopping</button>
+  </div>
+
+  <footer>&copy; 2025 Curtain & Blind Zone</footer>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('nav-links');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('show'));
+
+    let selectedColor = 1;
+    const colorBtns = document.querySelectorAll(".color-btn");
+    function changeImage(num) {
+      document.getElementById("main-img").src = "images/printed" + num + ".jpg";
+      selectedColor = num;
+      colorBtns.forEach(btn => btn.classList.remove("active"));
+      event.target.classList.add("active");
+    }
+
+    function addToCart(option, price) {
+      const qty = parseInt(document.getElementById("qty").value);
+      if (qty < 1) return alert("Enter valid quantity");
+      const name = `Printed Curtain - ${option} (Color ${selectedColor})`;
+      const cart = JSON.parse(localStorage.getItem("cbz_cart") || "[]");
+      cart.push({ id: Date.now(), name, price, qty });
+      localStorage.setItem("cbz_cart", JSON.stringify(cart));
+      document.getElementById("popup-msg").textContent = `${qty} x ${name} added to cart.`;
+      document.getElementById("popup").style.display = "block";
+    }
+
+    function closePopup() { document.getElementById("popup").style.display = "none"; }
+  </script>
+</body>
+</html>

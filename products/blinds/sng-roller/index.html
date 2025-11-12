@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Single Roller Blinds | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--gold);
+  background: linear-gradient(90deg, var(--left), var(--right));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+body::before {
+  content:"";
+  position:fixed;
+  top:0;left:0;
+  width:100%;height:100%;
+  background:url("../../../images/dept-blinds.jpg") center/cover no-repeat;
+  opacity:0.6;
+  z-index:-1;
+}
+
+/* Header */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 30px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left{display:flex;align-items:center;gap:15px;}
+.logo{height:120px;}
+.slogan{font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger{font-size:30px;color:var(--gold);cursor:pointer;}
+.nav-links{display:none;position:absolute;top:100px;right:15px;background:rgba(0,0,0,0.9);
+  border-radius:8px;width:200px;z-index:99;}
+.nav-links.show{display:block;}
+.nav-links a{display:block;color:var(--gold);padding:10px;text-decoration:none;}
+.nav-links a:hover{background:rgba(255,255,255,0.1);}
+
+/* Product Section */
+main {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  padding:40px 20px;
+}
+
+.product {
+  background:rgba(0,0,0,0.55);
+  border-radius:12px;
+  box-shadow:0 0 10px rgba(0,0,0,0.5);
+  padding:20px;
+  width:90%;
+  max-width:1000px;
+}
+.product img {
+  width:100%;
+  height:400px;
+  object-fit:cover;
+  border-radius:10px;
+  border:2px solid var(--gold);
+}
+.product h2 {margin:15px 0;color:var(--gold);}
+.product p {margin-bottom:10px;}
+.calc-box {
+  margin-top:15px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  padding:15px;
+  color:var(--gold);
+}
+label{display:block;margin:8px 0 4px;}
+input {
+  padding:8px;
+  border:none;
+  border-radius:5px;
+  width:80%;
+  max-width:200px;
+  text-align:center;
+}
+.total {
+  margin-top:10px;
+  font-weight:bold;
+  color:var(--gold);
+}
+.btn {
+  background: var(--gold);
+  color: var(--text);
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  cursor: pointer;
+  font-weight: bold;
+  margin-top:10px;
+}
+footer{text-align:center;padding:15px;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../../../logo.png" alt="Logo" class="logo">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../../home.html">Home</a>
+      <a href="../../../index.html">Shop</a>
+      <a href="../../../visualizer/index.html">Visualizer</a>
+      <a href="../../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="product">
+    <img src="images/sng-roller1.jpg" alt="Single Roller Blind">
+    <h2>Single Roller Blinds</h2>
+    <p>Premium quality single roller blinds. Custom-fit design for modern interiors.</p>
+    <p><strong>Price:</strong> R650 per m²</p>
+
+    <div class="calc-box">
+      <label for="width">Width (cm):</label>
+      <input type="number" id="width" placeholder="e.g. 120">
+      <label for="height">Height (cm):</label>
+      <input type="number" id="height" placeholder="e.g. 150">
+      <div class="total" id="total">Total: R0</div>
+      <button class="btn" id="addCart">Add to Cart</button>
+    </div>
+  </div>
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+
+const widthInput=document.getElementById("width");
+const heightInput=document.getElementById("height");
+const totalEl=document.getElementById("total");
+const pricePerSqm=650;
+
+function calcTotal(){
+  const w=parseFloat(widthInput.value)||0;
+  const h=parseFloat(heightInput.value)||0;
+  const sqm=(w/100)*(h/100);
+  const total=sqm*pricePerSqm;
+  totalEl.textContent=`Total: R${total.toFixed(2)}`;
+}
+widthInput.addEventListener("input",calcTotal);
+heightInput.addEventListener("input",calcTotal);
+
+document.getElementById("addCart").addEventListener("click",()=>{
+  const w=parseFloat(widthInput.value);
+  const h=parseFloat(heightInput.value);
+  if(!w||!h)return alert("Please enter dimensions first.");
+  const sqm=(w/100)*(h/100);
+  const total=sqm*pricePerSqm;
+  const cart=JSON.parse(localStorage.getItem("cbz_cart")||"[]");
+  cart.push({id:"sng-roller-"+Date.now(),name:"Single Roller Blind",price:total,qty:1,meta:{width:w,height:h}});
+  localStorage.setItem("cbz_cart",JSON.stringify(cart));
+  alert("Added to cart!");
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visualizer | Curtain & Blind Zone</title>
+<style>
+:root {
+  --left: #47A691;
+  --right: #2E7B76;
+  --gold: #D2B66E;
+  --text: #1C1C1C;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--gold);
+  background: linear-gradient(90deg, var(--left), var(--right));
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: url("../images/visualizer.jpg") center/cover no-repeat;
+  opacity: 0.6;
+  z-index: -1;
+}
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 25px;
+  background: linear-gradient(90deg, var(--left), var(--right));
+}
+.header-left { display: flex; align-items: center; gap: 15px; }
+.logo { height: 100px; }
+.slogan {
+  color: var(--gold);
+  font-weight: bold;
+  font-size: 20px;
+}
+.hamburger {
+  font-size: 30px;
+  color: var(--gold);
+  cursor: pointer;
+}
+.nav-links {
+  display: none;
+  position: absolute;
+  top: 100px;
+  right: 15px;
+  background: rgba(0,0,0,0.9);
+  border-radius: 8px;
+  width: 200px;
+  z-index: 99;
+}
+.nav-links.show { display: block; }
+.nav-links a {
+  display: block;
+  color: var(--gold);
+  padding: 10px;
+  text-decoration: none;
+}
+
+/* Content */
+.content { text-align: center; padding: 40px 20px; }
+
+.info-box {
+  max-width: 900px;
+  margin: 20px auto;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  color: var(--gold);
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.4);
+}
+
+.toolbox {
+  text-align: center;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 900px;
+}
+
+.btn {
+  background: var(--gold);
+  color: var(--text);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+select {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 8px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+canvas {
+  display: none;
+  max-width: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  margin-top: 10px;
+  cursor: grab;
+}
+
+footer { text-align: center; padding: 15px; color: var(--gold); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <img src="../logo.png" alt="Logo" class="logo">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../home.html">Home</a>
+      <a href="../index.html">Shop</a>
+      <a href="../visualizer/index.html">Visualizer</a>
+      <a href="../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="content">
+  <div class="info-box">
+    <h2>Visualizer</h2>
+    <p>Upload a photo of your room or window to preview how different products — curtains, blinds, flooring, rails, solar, and bedding — will look in your space before you buy.</p>
+  </div>
+
+  <div class="toolbox">
+    <input type="file" id="upload" accept="image/*" hidden>
+    <label for="upload" class="btn">Upload Photo</label>
+    <button id="clear" class="btn">Clear</button>
+
+    <div style="margin:15px 0;">
+      <select id="category">
+        <option value="">Choose Category</option>
+        <option value="curtains">Curtains</option>
+        <option value="blinds">Blinds</option>
+        <option value="flooring">Flooring</option>
+        <option value="solar">Solar</option>
+        <option value="rails">Rails</option>
+        <option value="bedding">Bedding</option>
+      </select>
+      <select id="type">
+        <option value="">Choose Type</option>
+      </select>
+      <button id="addProduct" class="btn">Add Product</button>
+    </div>
+
+    <canvas id="canvas"></canvas>
+    <button id="addToCart" class="btn">Add to Cart</button>
+  </div>
+</div>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+const PRODUCTS = {
+  curtains: [
+    {key:"w-blockout",label:"Woven Blockout",path:"../products/curtains/w-blockout/images/w-blockout1.jpg"},
+    {key:"printed",label:"Printed",path:"../products/curtains/printed/images/printed1.jpg"},
+    {key:"sheers-plain",label:"Sheers Plain",path:"../products/curtains/sheers-plain/images/sheers-plain1.jpg"},
+    {key:"selflined",label:"Self Lined",path:"../products/curtains/selflined/images/selflined1.jpg"}
+  ],
+  blinds: [
+    {key:"sng-roller",label:"Single Roller",path:"../products/blinds/sng-roller/images/sng-roller1.jpg"},
+    {key:"dbl-roller",label:"Double Roller",path:"../products/blinds/dbl-roller/images/dbl-roller1.jpg"},
+    {key:"wooden",label:"Wooden",path:"../products/blinds/wooden/images/wooden1.jpg"}
+  ],
+  flooring:[{key:"flooring1",label:"Flooring",path:"../products/flooring/flooring1/images/flooring11.jpg"}],
+  solar:[{key:"solar1",label:"Solar",path:"../products/solar/solar1/images/solar11.jpg"}],
+  rails:[{key:"rails1",label:"Rails",path:"../products/rails/rails1/images/rails1.jpg"}],
+  bedding:[{key:"bedding1",label:"Bedding",path:"../products/bedding/bedding1/images/bedding1.jpg"}]
+};
+
+const upload=document.getElementById("upload");
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+let baseImg=null, overlays=[], dragging=null;
+
+document.getElementById("hamburger").addEventListener("click",()=>document.getElementById("nav-links").classList.toggle("show"));
+
+upload.addEventListener("change",e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    const img=new Image();
+    img.onload=()=>{
+      baseImg=img;
+      canvas.width=img.width>900?900:img.width;
+      canvas.height=img.height*(canvas.width/img.width);
+      canvas.style.display="block";
+      draw();
+    };
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById("clear").addEventListener("click",()=>{overlays=[];baseImg=null;canvas.style.display="none";});
+
+document.getElementById("category").addEventListener("change",e=>{
+  const cat=e.target.value;
+  const type=document.getElementById("type");
+  type.innerHTML='<option value="">Choose Type</option>';
+  if(PRODUCTS[cat]) PRODUCTS[cat].forEach(p=>{
+    const opt=document.createElement("option");
+    opt.value=p.key;
+    opt.textContent=p.label;
+    type.appendChild(opt);
+  });
+});
+
+document.getElementById("addProduct").addEventListener("click",()=>{
+  const cat=document.getElementById("category").value;
+  const type=document.getElementById("type").value;
+  if(!baseImg)return alert("Upload a photo first.");
+  if(!cat||!type)return alert("Choose category and type.");
+  const prod=PRODUCTS[cat].find(p=>p.key===type);
+  const img=new Image();
+  img.onload=()=>{
+    const w=canvas.width*0.3;
+    const h=img.height*(w/img.width);
+    const x=(canvas.width-w)/2;
+    const y=(canvas.height-h)/2;
+    overlays.push({img,x,y,w,h,prod});
+    draw();
+  };
+  img.src=prod.path;
+});
+
+function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  if(baseImg)ctx.drawImage(baseImg,0,0,canvas.width,canvas.height);
+  overlays.forEach(o=>ctx.drawImage(o.img,o.x,o.y,o.w,o.h));
+}
+
+/* ✅ Mouse + Touch Dragging */
+canvas.addEventListener("mousedown",e=>{
+  const rect=canvas.getBoundingClientRect();
+  const x=e.clientX-rect.left, y=e.clientY-rect.top;
+  for(let i=overlays.length-1;i>=0;i--){
+    const o=overlays[i];
+    if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h){
+      dragging={i,dx:x-o.x,dy:y-o.y};
+      canvas.style.cursor="grabbing";
+      return;
+    }
+  }
+});
+canvas.addEventListener("mousemove",e=>{
+  if(!dragging)return;
+  const rect=canvas.getBoundingClientRect();
+  const x=e.clientX-rect.left, y=e.clientY-rect.top;
+  const o=overlays[dragging.i];
+  o.x=x-dragging.dx;
+  o.y=y-dragging.dy;
+  draw();
+});
+canvas.addEventListener("mouseup",()=>{dragging=null;canvas.style.cursor="grab";});
+canvas.addEventListener("mouseleave",()=>dragging=null);
+
+/* Touch Support */
+canvas.addEventListener("touchstart",e=>{
+  const t=e.touches[0];
+  const rect=canvas.getBoundingClientRect();
+  const x=t.clientX-rect.left, y=t.clientY-rect.top;
+  for(let i=overlays.length-1;i>=0;i--){
+    const o=overlays[i];
+    if(x>=o.x&&x<=o.x+o.w&&y>=o.y&&y<=o.y+o.h){
+      dragging={i,dx:x-o.x,dy:y-o.y};
+      return;
+    }
+  }
+});
+canvas.addEventListener("touchmove",e=>{
+  if(!dragging)return;
+  const t=e.touches[0];
+  const rect=canvas.getBoundingClientRect();
+  const x=t.clientX-rect.left, y=t.clientY-rect.top;
+  const o=overlays[dragging.i];
+  o.x=x-dragging.dx;
+  o.y=y-dragging.dy;
+  draw();
+});
+canvas.addEventListener("touchend",()=>dragging=null);
+
+document.getElementById("addToCart").addEventListener("click",()=>{
+  if(!overlays.length)return alert("No products added.");
+  const cart=JSON.parse(localStorage.getItem("cbz_cart")||"[]");
+  const selections=overlays.map(o=>{
+    const qty=prompt(`How many of ${o.prod.label}?`,1);
+    return {product:o.prod.label,quantity:parseInt(qty)||1};
+  });
+  const item={id:"vis-"+Date.now(),name:"Visualizer Selection",selections,preview:canvas.toDataURL("image/jpeg",0.8)};
+  cart.push(item);
+  localStorage.setItem("cbz_cart",JSON.stringify(cart));
+  alert("Visualizer products added to cart with quantities!");
+});
+</script>
+</body>
+</html>

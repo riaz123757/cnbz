@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Flooring | Curtain & Blind Zone</title>
+
+<style>
+:root {
+  --left:#47A691;
+  --right:#2E7B76;
+  --gold:#D2B66E;
+  --text:#1C1C1C;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--gold);
+  background:linear-gradient(90deg,var(--left),var(--right));
+  min-height:100vh;
+  position:relative;
+  overflow-x:hidden;
+}
+
+/* ✅ full background picture like visualizer */
+body::before {
+  content:"";
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background:url("../../images/flooring.jpg") center/cover no-repeat;
+  opacity:0.55;
+  z-index:-1;
+}
+
+/* header */
+header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 24px;
+  background:linear-gradient(90deg,var(--left),var(--right));
+}
+.header-left {display:flex;align-items:center;gap:16px;}
+.logo {height:100px;width:auto;object-fit:contain;}
+.slogan {font-size:22px;font-weight:bold;color:var(--gold);}
+.hamburger {font-size:28px;color:var(--gold);cursor:pointer;}
+.nav-links {
+  display:none;
+  position:absolute;
+  top:90px;
+  right:20px;
+  background:rgba(0,0,0,0.9);
+  border-radius:8px;
+  padding:8px 0;
+  width:200px;
+  z-index:10;
+}
+.nav-links.show {display:block;}
+.nav-links a {
+  display:block;
+  color:var(--gold);
+  padding:10px;
+  text-decoration:none;
+}
+.nav-links a:hover {background:rgba(255,255,255,0.05);}
+
+/* container */
+.container {
+  max-width:1100px;
+  margin:20px auto;
+  padding:20px;
+}
+
+/* product cards */
+.product {
+  background:rgba(0,0,0,0.55);
+  border-radius:10px;
+  padding:20px;
+  margin-bottom:24px;
+  color:var(--gold);
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+
+.product img {
+  width:100%;
+  height:auto;
+  border-radius:8px;
+  display:block;
+  margin-bottom:12px;
+  object-fit:cover;
+}
+
+.row {
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+label {
+  display:flex;
+  flex-direction:column;
+  color:var(--gold);
+  font-weight:700;
+}
+
+input[type="number"] {
+  background:transparent;
+  border:1px solid rgba(210,182,110,0.5);
+  color:var(--gold);
+  padding:8px;
+  border-radius:6px;
+  width:90px;
+}
+
+.price {
+  font-weight:800;
+  font-size:18px;
+  text-align:right;
+}
+
+.controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:10px;
+}
+
+.btn {
+  background:var(--gold);
+  color:var(--text);
+  border:none;
+  padding:10px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:800;
+}
+footer {text-align:center;padding:18px;color:var(--gold);}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="header-left">
+    <img src="../../logo.png" alt="Logo" class="logo" onerror="this.src='../../../logo.png';">
+    <div class="slogan">YOUR SPACE, YOUR STYLE, OUR TOUCH</div>
+  </div>
+  <div>
+    <span id="hamburger" class="hamburger">☰</span>
+    <nav id="nav-links" class="nav-links">
+      <a href="../../home.html">Home</a>
+      <a href="../../index.html">Shop</a>
+      <a href="../../visualizer/index.html">Visualizer</a>
+      <a href="../../window-metrics-pro.html">Window Metrics Pro</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <h1 style="margin-bottom:10px;">Flooring Collection</h1>
+  <p style="margin-bottom:18px;">Enter your room size in metres. Price shown per square metre.</p>
+
+  <!-- Flooring 1 -->
+  <section class="product" data-rate="450">
+    <img src="images/flooring1.jpg" alt="Laminate Flooring">
+    <div class="row">
+      <label>Length (m)<input type="number" class="len" value="3" min="0.5" step="0.1"></label>
+      <label>Width (m)<input type="number" class="wid" value="3" min="0.5" step="0.1"></label>
+      <label>Rooms<input type="number" class="qty" value="1" min="1"></label>
+      <div class="price">R <span class="total">4050.00</span></div>
+    </div>
+    <div class="controls">
+      <div>Total Area: <span class="area">9.00</span> m² | Rate: R450/m²</div>
+      <button class="btn add-cart">Add to Cart</button>
+    </div>
+  </section>
+
+  <!-- Flooring 2 -->
+  <section class="product" data-rate="520">
+    <img src="images/flooring2.jpg" alt="Vinyl Flooring">
+    <div class="row">
+      <label>Length (m)<input type="number" class="len" value="3" min="0.5" step="0.1"></label>
+      <label>Width (m)<input type="number" class="wid" value="3" min="0.5" step="0.1"></label>
+      <label>Rooms<input type="number" class="qty" value="1" min="1"></label>
+      <div class="price">R <span class="total">4680.00</span></div>
+    </div>
+    <div class="controls">
+      <div>Total Area: <span class="area">9.00</span> m² | Rate: R520/m²</div>
+      <button class="btn add-cart">Add to Cart</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>© 2025 Curtain & Blind Zone</footer>
+
+<script>
+document.getElementById("hamburger").addEventListener("click",()=>{
+  document.getElementById("nav-links").classList.toggle("show");
+});
+
+document.querySelectorAll(".product").forEach(prod=>{
+  const len=prod.querySelector(".len");
+  const wid=prod.querySelector(".wid");
+  const qty=prod.querySelector(".qty");
+  const areaEl=prod.querySelector(".area");
+  const totalEl=prod.querySelector(".total");
+  const rate=parseFloat(prod.dataset.rate);
+
+  function calc(){
+    const l=parseFloat(len.value)||0;
+    const w=parseFloat(wid.value)||0;
+    const q=parseFloat(qty.value)||1;
+    const area=(l*w*q).toFixed(2);
+    const total=(area*rate).toFixed(2);
+    areaEl.textContent=area;
+    totalEl.textContent=total;
+  }
+
+  [len,wid,qty].forEach(el=>el.addEventListener("input",calc));
+  calc();
+
+  prod.querySelector(".add-cart").addEventListener("click",()=>{
+    const cart=JSON.parse(localStorage.getItem("cbz_cart")||"[]");
+    cart.push({
+      id:"floor-"+Date.now(),
+      name:prod.querySelector("img").alt,
+      area:parseFloat(areaEl.textContent),
+      price:parseFloat(totalEl.textContent),
+      rate:rate
+    });
+    localStorage.setItem("cbz_cart",JSON.stringify(cart));
+    alert(prod.querySelector("img").alt+" added to cart.");
+  });
+});
+</script>
+</body>
+</html>
