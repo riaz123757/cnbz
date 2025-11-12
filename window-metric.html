@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Window Metric | CBZ</title><link rel="stylesheet" href="styles.css" /></head>
+<body>
+  <header class="header"><div class="container header-inner"><img src="logo.png" class="logo"><nav class="nav-right"><a href="index.html">Home</a><a href="shop.html">Shop</a><a href="products.html">Products</a><a href="window-metric.html" class="active">Window Metric</a><a href="visualizer/index.html">Visualizer</a><a href="contact.html">Contact</a></nav></div></header>
+
+  <main class="container">
+    <h1>Window Metric (Free)</h1>
+    <p class="muted">Upload a clear photo of your window and we will provide a simple measurement tool. For automatic AR measurement, upgrade to Window Metric Pro.</p>
+
+    <div class="preview-stage" id="previewStage">
+      <div id="placeholder" class="muted">Upload a photo to begin</div>
+      <img id="bg" class="bg" style="display:none" />
+    </div>
+
+    <div style="margin-top:16px;display:flex;gap:12px;align-items:center">
+      <label class="btn" style="cursor:pointer">
+        <input id="fileInput" type="file" accept="image/*" style="display:none" />
+        Upload Photo
+      </label>
+      <a href="window-metric-pro/index.html" class="btn-primary">Upgrade to Window Metric Pro</a>
+    </div>
+
+    <div id="measureResult" style="margin-top:18px"></div>
+  </main>
+
+  <footer class="footer">&copy; 2025 Curtain & Blind Zone</footer>
+
+<script>
+const fileInput = document.getElementById('fileInput');
+const bg = document.getElementById('bg');
+const placeholder = document.getElementById('placeholder');
+fileInput.addEventListener('change', e=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const url = URL.createObjectURL(f);
+  bg.src = url; bg.style.display='block'; placeholder.style.display='none';
+  document.getElementById('measureResult').innerHTML = '<p class="muted">Use our Pro tool for automatic AR measurements.</p>';
+});
+</script>
+</body>
+</html>

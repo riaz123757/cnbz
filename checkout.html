@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curtain & Blind Zone | Checkout</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* * Specific styles for the Checkout page layout.
+     * These styles manage the form and summary structure.
+     */
+    .checkout-container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      background-color: white; /* Clean background for readability */
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: left; /* Reset text-align for form elements */
+    }
+    
+    .checkout-container h1 {
+        text-align: center;
+        color: #008B8B;
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #00CED1;
+    }
+
+    .checkout-grid {
+      display: grid;
+      /* Details form on the left (3fr), Summary on the right (2fr) */
+      grid-template-columns: 3fr 2fr; 
+      gap: 40px;
+    }
+    
+    .checkout-form h2 {
+        color: #1C1C1C;
+        font-weight: 600;
+        margin-top: 0;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 10px;
+    }
+
+    /* Form Fields Styling */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 5px;
+        color: #555;
+    }
+
+    .form-group input, .form-group select {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        box-sizing: border-box; /* Include padding in width */
+        font-size: 1rem;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 20px;
+    }
+
+    .form-row .form-group {
+        flex: 1; /* Makes columns equal width */
+    }
+
+    /* Order Summary Sidebar - Reused from cart.html but simplified */
+    .order-summary {
+      background-color: #f7f7f7;
+      padding: 25px;
+      border-radius: 8px;
+      height: fit-content;
+      border: 1px solid #eee;
+    }
+    
+    .summary-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        font-size: 1rem;
+    }
+    
+    .summary-total {
+        font-size: 1.5rem;
+        font-weight: 700;
+        border-top: 2px solid #00CED1; /* Teal line */
+        padding-top: 15px;
+        margin-top: 15px;
+        color: #008B8B; /* Darker Teal for emphasis */
+    }
+
+    .payment-options {
+        margin-top: 30px;
+        padding-top: 20px;
+        border-top: 1px solid #ddd;
+    }
+    
+    .payment-option {
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Reusing the global .btn style for the final Place Order button */
+    .place-order-btn {
+        width: 100%;
+        text-align: center;
+        padding: 18px 0;
+        margin-top: 30px;
+    }
+
+    /* Mobile adjustments for Checkout Page */
+    @media (max-width: 768px) {
+        .checkout-container {
+            margin: 20px;
+            padding: 15px;
+        }
+        .checkout-grid {
+            /* Stack the form and summary vertically on mobile */
+            grid-template-columns: 1fr; 
+        }
+        .form-row {
+            flex-direction: column;
+            gap: 0;
+        }
+        .order-summary {
+            margin-top: 20px;

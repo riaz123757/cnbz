@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curtain & Blind Zone | Product Gallery</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* ... (CSS STYLES REMAINS UNCHANGED FROM PREVIOUS VERSION) ... */
+    /* * Specific styles for the Product Gallery page layout.
+     * These styles manage the product grid, individual cards, AND the new filter sidebar.
+     */
+    .gallery-container {
+      max-width: 1400px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .gallery-container h1 {
+        color: #008B8B;
+        margin-bottom: 30px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #00CED1;
+        display: inline-block;
+    }
+
+    /* === NEW: Main Content Grid (Sidebar + Products) === */
+    .main-gallery-content {
+        display: grid;
+        /* Sidebar (1fr) on the left, Product Grid (4fr) on the right */
+        grid-template-columns: 1fr 4fr; 
+        gap: 30px;
+        text-align: left; /* Reset text alignment for content */
+    }
+
+    /* === FILTER SIDEBAR STYLING === */
+    .filter-sidebar {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        height: fit-content;
+    }
+
+    .filter-sidebar h2 {
+        font-size: 1.3rem;
+        color: #1C1C1C;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 10px;
+        margin-bottom: 15px;
+    }
+
+    .filter-group {
+        margin-bottom: 25px;
+    }
+
+    .filter-group label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: #008B8B;
+    }
+    
+    .filter-group select, .filter-group input[type="range"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+    
+    .filter-group .color-swatch {
+        display: inline-block;
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        margin-right: 10px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: border 0.2s;
+    }
+    
+    .filter-group .color-swatch:hover {
+        border-color: #39FF14;
+    }
+
+    /* Product Grid Styling */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    /* Individual Product Card */
+    .product-card {
+        background-color: #f9f9f9;
+        border: 1px solid #eee;
+        border-radius: 8px;
+        padding: 15px;
+        text-align: left;
+        transition: transform 0.3s, box-shadow 0.3s;
+        position: relative;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .product-image {
+        width: 100%;
+        height: 250px; 
+        object-fit: cover;
+        border-radius: 5px;
+        margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+        font-size: 1.2rem;
+        margin: 5px 0;
+        color: #1C1C1C;
+    }
+    
+    .product-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #008B8B; 
+        margin: 10px 0;
+    }
+
+    .add-to-cart-btn {
+        text-align: center;
+        width: 100%;
+        margin-top: 10px;
+        padding: 10px;
+        font-size: 1rem;
+    }
+    
+    .new-tag {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background-color: #39FF14;
+        color: #1C1C1C;
+        padding: 5px 10px;
+        font-weight: 700;
+        border-radius: 0 8px 0 8px;
+        font-size: 0.8rem;
+    }
+    
+    /* === MOBILE ADJUSTMENTS (MEDIA QUERY) === */
+    @media (max-width: 992px) {
+        .main-gallery-content {
+            grid-template-columns: 1fr;
+        }
+        
+        .filter-sidebar {
+            display: none; 
+            width: 100%;
+            padding: 15px;
+        }
+
+        .filter-toggle {
+            display: block;
+            text-align: center;
+            background-color: #00CED1;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .filter-sidebar.active {
+            display: block;
+        }
+
+        .product-grid {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); 
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Curtain & Blind Zone" class="logo">
+      <span class="slogan">Affordable lifestyle for everyday people</span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle-btn">&#9776;</div> 
+
+    <nav class="main-nav" id="main-nav-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li> 
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="gallery-container">
+      <h1>Shop Our Complete Product Collection</h1>
+      
+      <div class="filter-toggle" id="filter-toggle-btn">Filter & Sort Products</div>
+
+      <div class="main-gallery-content">
+        
+        <aside class="filter-sidebar" id="filter-sidebar">
+            <h2>Filter Products</h2>
+
+            <div class="filter-group">
+                <label for="category-filter">Category</label>
+                <select id="category-filter">
+                    <option value="all">All Departments</option>
+                    <option value="curtains">Curtains</option>
+                    <option value="blinds">Blinds</option>
+                    <option value="flooring">Flooring</option>
+                    <option value="solar">Solar</option>
+                    <option value="rails">Rails & Accessories</option>
+                    <option value="bedding">Bedding</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="sort-filter">Sort By</label>
+                <select id="sort-filter">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="newest">Newest Arrivals</option>
+                </select>
+            </div>
+
+            <div class="filter-group">
+                <label>Price Range</label>
+                <input type="range" min="100" max="45000" value="45000" id="price-range">
+                <p style="font-size: 0.9rem; margin-top: 5px;">Max Price: R <span id="max-price-display">45000</span></p>
+            </div>
+            
+            <div class="filter-group">
+                <label>Color</label>
+                <div>
+                    <span class="color-swatch" style="background-color: #333;" title="Black"></span>
+                    <span class="color-swatch" style="background-color: #ccc;" title="Grey"></span>
+                    <span class="color-swatch" style="background-color: #fff; border: 1px solid #ddd;" title="White"></span>
+                    <span class="color-swatch" style="background-color: #008B8B;" title="Teal"></span>
+                    <span class="color-swatch" style="background-color: #654321;" title="Brown"></span>
+                </div>
+            </div>
+            
+            <a href="#" class="btn" style="width: 100%; text-align: center; margin-top: 15px;">Apply Filters</a>
+
+        </aside>
+
+        <div class="product-grid">
+            
+            <div class="product-card" data-category="curtains">
+                <span class="new-tag">NEW</span>
+                <img src="products/curtains/sheer/sheer1.jpg" alt="Linen Sheer Curtains" class="product-image">
+                <h3>Linen Blend Sheer Curtains</h3>
+                <p>Light filtering, machine washable.</p>
+                <div class="product-price">R 649.00</div>
+                <a href="cart.html" class="btn add-to-cart-btn">Add to Cart</a>
+            </div>
+
+            <div class="product-card" data-category="blinds">
+                <img src="products/blinds/wooden/wooden1.jpg" alt="Wooden Blind" class="product-image">
+                <h3>50mm Classic Wooden Blind</h3>
+                <p>50mm slat, durable basswood.</p>
+                <div class="product-price">R 980.00</div>
+                <a href="cart.html" class="btn add-to-cart-btn">Add to Cart</a>
+            </div>
+            
+            <div class="product-card" data-category="blinds">
+                <img src="products/blinds/venetian/venetian1.jpg" alt="Aluminium Venetian Blind" class="product-image">
+                <h3>Premium Aluminium Venetian</h3>
+                <p>25mm slats, ideal for wet areas.</p>
+                <div class="product-price">R 450.00</div>
+                <a href="cart.html" class="btn add-to-cart-btn">Add to Cart</a>
+            </div>
+            
+            <div class="product-card" data-category="blinds">
+                <img src="products/blinds/dbl-roller/dbl-roller1.jpg" alt="Double Roller Blind" class="product-image">
+                <h3>Deluxe Double Roller Blind</h3>
+                <p>Day/night control, ultimate versatility.</p>
+                <div class="product-price">R 1,199.00</div>
+                <a href="cart.html" class="btn add-to-cart-btn">Add to Cart</a>
+            </div>
+            
+            <div class="product-card" data-category="flooring">
+                <img src="products/flooring/laminate/oak1.jpg" alt="Oak Laminate Flooring" class="product-image">
+                <h3>Nordic Oak Laminate Flooring</h3>
+                <p>AC4 Commercial grade, easy click system.</p>
+                <div class="product-price">R 399.00 / sqm</div>
+                <a href="cart.html" class="btn add-to-cart-btn">Add to Cart</a>
+            </div>
+            
+            <div class="product-card" data-category="solar">
+                <img src="products/solar/starter_kits/battery.jpg" alt="Small Solar Panel" class="product-image">
+                <h3>Starter Solar Battery Kit</h3>
+                <p>5kW battery, perfect for load shedding backup.</p>
+                <div class="product-price">R 45,000.00</div>
+                <a href="contact.html" class="btn add-to-cart-btn">Request Quote</a>
+            </div>
+            
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <footer>
+    <p>© Curtain & Blind Zone</p>
+  </footer>
+
+  <script>
+    // 1. Mobile Menu Toggle (Repeated on all pages)
+    document.getElementById('menu-toggle-btn').addEventListener('click', function() {
+      var nav = document.getElementById('main-nav-menu');
+      nav.classList.toggle('active');
+    });
+
+    // 2. Filter Sidebar Toggle 
+    const filterToggleBtn = document.getElementById('filter-toggle-btn');
+    const filterSidebar = document.getElementById('filter-sidebar');
+    
+    if (filterToggleBtn) {
+        filterToggleBtn.addEventListener('click', function() {
+            filterSidebar.classList.toggle('active');
+        });
+    }
+
+    // 3. Price Range Display 
+    const priceRange = document.getElementById('price-range');
+    const maxPriceDisplay = document.getElementById('max-price-display');
+
+    if (priceRange && maxPriceDisplay) {
+        priceRange.addEventListener('input', function() {
+            maxPriceDisplay.textContent = priceRange.value;
+        });
+    }
+  </script>
+
+</body>
+</html>

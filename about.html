@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Curtain & Blind Zone | About Us</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* * Specific styles for the About Us page layout.
+     * We keep most styles in styles.css, but add new ones here or in a dedicated about-styles.css 
+     * if the page is very unique. For simplicity, we'll keep the few extra styles here.
+     */
+    .content-section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 20px;
+      text-align: left;
+      background-color: white; /* Clean background for readability */
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    .content-section h1 {
+        color: #008B8B; /* Darker shade of your turquoise/teal */
+        border-bottom: 3px solid #39FF14; /* Neon Green underlin */
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+    }
+    .mission-statement {
+        font-style: italic;
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        color: #1C1C1C;
+    }
+    .team-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+        text-align: center;
+    }
+    .team-member img {
+        width: 100%;
+        max-width: 150px;
+        height: auto;
+        border-radius: 50%;
+        border: 4px solid #00CED1;
+        object-fit: cover;
+        margin-bottom: 10px;
+    }
+    .team-member h3 {
+        margin: 5px 0 2px 0;
+        color: #1C1C1C;
+    }
+    .team-member p {
+        color: #555;
+        font-size: 0.9rem;
+    }
+
+    /* Mobile adjustments for About page content */
+    @media (max-width: 768px) {
+        .content-section {
+            margin: 20px;
+            padding: 15px;
+        }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Curtain & Blind Zone" class="logo">
+      <span class="slogan">Affordable lifestyle for everyday people</span>
+    </div>
+
+    <div class="menu-toggle" id="menu-toggle-btn">&#9776;</div> 
+
+    <nav class="main-nav" id="main-nav-menu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="content-section">
+      <h1>Our Story: Making Homes Beautiful and Accessible</h1>
+      
+      <p class="mission-statement">
+        "At Curtain & Blind Zone, our mission is simple: to bring high-quality window treatments and home furnishings within reach of every budget. We believe great style shouldn't come with a prohibitive price tag."
+      </p>
+      
+      <p>
+        Founded in 2020, Curtain & Blind Zone began as a small, family-run operation focused exclusively on custom-made blinds. We quickly realized a major gap in the market—a lack of affordable, stylish, and durable home improvement options. Driven by this need, we expanded our offerings to include a wide variety of curtains, bedding, flooring, and even solar solutions, making us your one-stop zone for a beautiful, energy-efficient home.
+      </p>
+
+      <h2>Why Choose Us?</h2>
+      <ul>
+        <li>**Value:** We cut out the middleman to offer you the best possible price on high-quality materials.</li>
+        <li>**Expertise:** Our team provides professional measuring and fitting services, ensuring a perfect fit every time.</li>
+        <li>**Innovation:** We offer unique tools like the Window Metrics Pro and Visualizer to help you design your space with confidence.</li>
+        <li>**Sustainability:** Our commitment extends to environmentally friendly options, including our growing Solar department.</li>
+      </ul>
+
+      <h2>Meet the Leadership Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+            
+            <h3>Alex Johnson</h3>
+            <p>Founder & CEO</p>
+        </div>
+        <div class="team-member">
+            
+            <h3>Maria Rodriguez</h3>
+            <p>Head of Product Design</p>
+        </div>
+        <div class="team-member">
+            
+            <h3>David Chen</h3>
+            <p>Logistics & Operations Manager</p>
+        </div>
+      </div>
+      
+    </section>
+  </main>
+
+  <footer>
+    <p>© Curtain & Blind Zone</p>
+  </footer>
+
+  <script>
+    document.getElementById('menu-toggle-btn').addEventListener('click', function() {
+      var nav = document.getElementById('main-nav-menu');
+      nav.classList.toggle('active');
+    });
+  </script>
+
+</body>
+</html>
